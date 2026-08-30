@@ -1,0 +1,19 @@
+[Unit]
+Description=BTC microstructure trading bot (TrueTrade REST/paper by default)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/btc-hft-bot
+ExecStart=/root/btc-hft-bot/venv/bin/python /root/btc-hft-bot/main.py
+Restart=always
+RestartSec=5
+EnvironmentFile=/root/btc-hft-bot/.env
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
